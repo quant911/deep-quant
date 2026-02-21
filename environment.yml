@@ -1,0 +1,11 @@
+name: deep-quant
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - quantlib-python
+  - numpy
+  - pandas
+  - scipy
+  - plotly
+  - pip
