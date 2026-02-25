@@ -1,19 +1,8 @@
 """Unit tests for QOptionPricer.price()."""
 
-from types import SimpleNamespace
-
 import pandas as pd
 
-from deep_quant.pricing.qoption import QOption, QOptionPricer
-
-
-def _underlying(spot: float, volatility: float = 0.2, risk_free_rate: float = 0.05, dividend_yield: float = 0.0):
-    return SimpleNamespace(
-        spot=spot,
-        volatility=volatility,
-        risk_free_rate=risk_free_rate,
-        dividend_yield=dividend_yield,
-    )
+from deep_quant.pricing.qoption import QMarketEnvironment, QOption, QOptionPricer
 
 
 class TestQOptionPricerPrice:
@@ -25,9 +14,13 @@ class TestQOptionPricerPrice:
         maturity = pd.Timestamp("2024-06-21")
         spot = 110.0
         strike = 100.0
-        underlying = _underlying(spot=spot)
-        option = QOption("call", strike, maturity, underlying)
+        option = QOption(True, strike, maturity, "SPY")
         pricer = QOptionPricer()
+        env = QMarketEnvironment()
+        env.get_spot = lambda u: spot
+        env.get_volatility = lambda u, t: 0.2
+        env.get_risk_free_rate = lambda t: 0.05
+        env.get_dividend_yield = lambda u, t: 0.0
 
         result = pricer.price(price_date, option)
 
@@ -41,9 +34,13 @@ class TestQOptionPricerPrice:
         maturity = pd.Timestamp("2024-06-21")
         spot = 90.0
         strike = 100.0
-        underlying = _underlying(spot=spot)
-        option = QOption("put", strike, maturity, underlying)
+        option = QOption(False, strike, maturity, "SPY")
         pricer = QOptionPricer()
+        env = QMarketEnvironment()
+        env.get_spot = lambda u: spot
+        env.get_volatility = lambda u, t: 0.2
+        env.get_risk_free_rate = lambda t: 0.05
+        env.get_dividend_yield = lambda u, t: 0.0
 
         result = pricer.price(price_date, option)
 
