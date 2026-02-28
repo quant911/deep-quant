@@ -1,0 +1,137 @@
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.conda/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# =============================================================================
+# Quant Finance / Data Science
+# =============================================================================
+
+# Market data and datasets
+data/
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Model outputs and checkpoints
+models/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.joblib
+
+# Backtest results and reports
+results/
+reports/
+backtest_results/
+
+# Configuration with secrets (API keys, broker credentials)
+# Use config.example.yaml / config.example.ini as tracked templates
+config.local.ini
+config.local.yaml
+config.local.yml
+config.prod.ini
+config.prod.yaml
+config.prod.yml
+secrets.yaml
+secrets.yml
+*.key
+*.pem
+.env.*
+
+# Logs
+logs/
+*.log
+
+# =============================================================================
+# IDEs and editors
+# =============================================================================
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Spyder
+.spyderproject.cfg
+.spyproject/
+
+# Rope
+.ropeproject
+
+# =============================================================================
+# OS
+# =============================================================================
+.DS_Store
+Thumbs.db
